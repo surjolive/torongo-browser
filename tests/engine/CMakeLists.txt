@@ -1,0 +1,3 @@
+add_executable(torongo_engine_tests EngineTests.cpp)
+target_link_libraries(torongo_engine_tests PRIVATE Torongo::Engine)
+add_test(NAME torongo_engine_tests COMMAND torongo_engine_tests)

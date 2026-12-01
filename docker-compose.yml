@@ -1,0 +1,42 @@
+services:
+  torongo-api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./search/index.jsonl:/app/search/index.jsonl:ro
+
+  torongo-web:
+    image: nginx:1.27-alpine
+    ports:
+      - "3001:3001"
+      - "3002:3002"
+      - "3003:3003"
+    volumes:
+      - ./apps/search-web:/srv/search:ro
+      - ./apps/admin:/srv/admin:ro
+      - ./apps/webmaster:/srv/webmaster:ro
+      - ./infrastructure/docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - torongo-api
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: torongo
+      POSTGRES_USER: torongo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD before starting Docker Compose}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:

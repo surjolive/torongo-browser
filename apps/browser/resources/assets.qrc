@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/torongo">
+        <file>assets/torongo-mark.svg</file>
+    </qresource>
+</RCC>

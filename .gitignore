@@ -1,0 +1,10 @@
+build/
+.cache/
+.venv/
+node_modules/
+target/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.log

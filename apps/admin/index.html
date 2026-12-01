@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TORONGO Admin</title><link rel="stylesheet" href="styles.css"></head>
+<body><aside><strong>TORONGO</strong><nav><button class="active" data-view="overview">Overview</button><button data-view="crawler">Crawler</button><button data-view="index">Index</button><button data-view="security">Security</button></nav></aside>
+<main>
+  <header><div><span>OPERATIONS</span><h1 id="pageTitle">System overview</h1></div><div id="health" class="health">Checking</div></header>
+  <section class="view active" data-page="overview"><section class="metrics"><article><span>Indexed documents</span><strong id="documents">0</strong></article><article><span>Crawler state</span><strong id="crawler">Stopped</strong></article><article><span>API address</span><strong>127.0.0.1:8080</strong></article></section><section class="panel"><h2>Service status</h2><p>Independent search API and crawler operations.</p></section></section>
+  <section class="view" data-page="crawler"><section class="panel"><h2>Crawler control</h2><div class="actions"><button data-action="start">Start</button><button data-action="pause">Pause</button><button data-action="stop">Stop</button></div><pre id="audit">No recent actions.</pre></section></section>
+  <section class="view" data-page="index"><section class="panel"><h2>Search index</h2><p><strong id="indexDocuments">0</strong> documents currently available.</p><pre>search/index.jsonl</pre></section></section>
+  <section class="view" data-page="security"><section class="panel"><h2>Security posture</h2><p>URL policy, origin isolation, input validation, and crawler controls are enforced at component boundaries.</p></section></section>
+</main>
+<script src="app.js"></script></body></html>

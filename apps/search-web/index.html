@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TORONGO Search</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="search-shell">
+    <header class="brand"><div class="mark">T</div><strong>TORONGO</strong><span>SEARCH</span></header>
+    <form id="searchForm" class="search-box">
+      <input id="query" name="q" placeholder="Search independently" autocomplete="off" required>
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+    <nav class="categories" aria-label="Search category">
+      <button data-category="web" class="active">Web</button><button data-category="images">Images</button>
+      <button data-category="videos">Videos</button><button data-category="news">News</button><button data-category="shopping">Shopping</button>
+    </nav>
+    <nav class="quick-links" aria-label="Popular destinations">
+      <a href="https://www.youtube.com"><b>YT</b><span>YouTube</span></a>
+      <a href="https://www.google.com"><b>G</b><span>Google</span></a>
+      <a href="https://www.wikipedia.org"><b>W</b><span>Wikipedia</span></a>
+      <a href="https://github.com"><b>GH</b><span>GitHub</span></a>
+    </nav>
+    <section id="status" class="status"></section>
+    <section id="results" class="results"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

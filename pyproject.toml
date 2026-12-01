@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "torongo"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "scrapy>=2.12",
+  "httpx>=0.28",
+  "beautifulsoup4>=4.12"
+]
+
+[tool.setuptools]
+packages = []
